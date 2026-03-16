@@ -1,4 +1,3 @@
-```
 Projet E-Commerce V2 pour pouvoir le lancer
 
 ```
