@@ -32,6 +32,8 @@ if (isset($_GET['delete_id'])) {
 <meta charset="UTF-8">
 </head>
 <body class="bg-light">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
 <div class="container mt-5">
     <h1 class="mb-4">Ma Liste de Favoris</h1>
 

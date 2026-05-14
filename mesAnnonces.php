@@ -28,7 +28,11 @@ if (isset($_GET['edit'])) {
 <meta charset="UTF-8">
 </head>
 <body class="bg-light">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
 <div id="kt_app_content" class="app-content flex-column-fluid">
+
+
     <div id="kt_app_content_container" class="app-container container-fluid">
         <div id="kt_app_content_container">
             <h1>Liste de mes Annonces</h1>

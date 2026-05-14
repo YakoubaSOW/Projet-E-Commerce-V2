@@ -67,6 +67,9 @@ if(isset($_POST["bouton_creation"])){
 <?php include("Includes/head.php"); ?>
 <meta charset="UTF-8">
 <body class="bg-secondary">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
+
 
 <div class="text-center bg-light rounded m-5 p-5">
     <h1>Création d'une annonce </h1>
@@ -132,7 +135,7 @@ $(document).ready(function() {
                         timer: 1500,
                         showConfirmButton: false
                     }).then(() => {
-                        window.location.href = "mesAnnonces.php";
+                        window.location.href = "mesAnnonces";
                     });
                 }
             },

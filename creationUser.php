@@ -58,33 +58,32 @@ if (isset($_POST['nom'])) {
 <body class="bg-secondary">
 
     <div class="text-center bg-light rounded m-5 p-5">
-    <h1>Inscription </h1>
-    <form action="" method="post" enctype="multipart/form-data">
-        <label for="">Nom</label>
-        <input class="form-control" type="text" name="nom" placeholder="Nom : " required>
+        <h1>Inscription </h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            <label for="">Nom</label>
+            <input class="form-control" type="text" name="nom" placeholder="Nom : " required>
 
-        <label for="">Prenom</label>
-        <input class="form-control" type="text" name="prenom" placeholder="Prenom : " required>
+            <label for="">Prenom</label>
+            <input class="form-control" type="text" name="prenom" placeholder="Prenom : " required>
 
-        <label for="">Mail</label>
-        <input class="form-control" type="email" name="mail" placeholder="Mail : " required>
+            <label for="">Mail</label>
+            <input class="form-control" type="email" name="mail" placeholder="Mail : " required>
 
-        <div class="input-group">
-            <label for="">Mot de passe</label>
-            <input class="form-control" type="password" name="mdp" id="mdp1" placeholder="Mot de passe d'au moins 8 caractère : " required minlength="8">
-            <button type="button" class="btn btn-outline-secondary toggle-mdp"
-                    data-target="mdp1" tabindex="-1">
-                <i class="bi bi-eye"></i>
-            </button>
-        </div>
+            <div class="input-group">
+                <label for="">Mot de passe</label>
+                <input class="form-control" type="password" name="mdp" id="mdp1" placeholder="Mot de passe d'au moins 8 caractère : " required minlength="8">
+                <button type="button" class="btn btn-outline-secondary toggle-mdp"
+                        data-target="mdp1" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
 
-        <label for="">Photo du profil</label>
-        <input class="form-control" type="file" name="avatar">
+            <label for="">Photo du profil</label>
+            <input class="form-control" type="file" name="avatar">
 
-        <input class="btn btn-outline-success mt-3" type="submit" value="Envoyer" id="btn-creer-user">>
-    </form>
-</body>
-</html>
+            <input class="btn btn-outline-success mt-3" type="submit" value="Envoyer" id="btn-creer-user">>
+        </form>
+    </div>
 
 <script>
 $(document).ready(function() {
@@ -136,3 +135,5 @@ $(document).ready(function() {
     });
 });
 </script>
+</body>
+</html>

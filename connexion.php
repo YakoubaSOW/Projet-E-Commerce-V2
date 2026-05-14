@@ -39,24 +39,25 @@ if(isset($_POST["bouton_connexion"])){
 
 <div class="text-center bg-light rounded m-5 p-5">
     <h1>Connexion</h1><hr>
-    <form action="" method="post">
-        <label for="">Mail</label>
-        <input class="form-control" type="text" name="mail" placeholder="Entrez votre login/mail" required>
-        
-        <div class="input-group">
-            <label for="">Mot de passe</label>
-            <input class="form-control" type="password" name="mdp" id="mdp1" placeholder="Mot de passe :" required minlength="8">
-            <button type="button" class="btn btn-outline-secondary toggle-mdp"
-                    data-target="mdp1" tabindex="-1">
-                <i class="bi bi-eye"></i>
-            </button>
-        </div>
-        
-        <?php if(isset($erreur)) echo $erreur ?>
-        <input class="btn btn-outline-success mt-3" type="submit" value="Connexion" name="bouton_connexion">
-    </form><b></b>
+    <a href="creationUser">Création d'un utilisateur</a><br>
+    <div>
+        <form action="" method="post">
+            <input class="form-control" type="email" name="mail" placeholder="Entrez votre login/mail" required><br>
+
+            <div class="input-group">
+                <input class="form-control" type="password" name="mdp" id="mdp1" placeholder="Mot de passe :" required minlength="8">
+                <button type="button" class="btn btn-outline-secondary toggle-mdp"
+                        data-target="mdp1" tabindex="-1">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+
+            <?php if(isset($erreur)) echo $erreur ?>
+            <input class="btn btn-outline-success mt-3" type="submit" value="Connexion" name="bouton_connexion">
+        </form><b></b>
+    </div>
+    <a href="resetMotDePasse">Mot de passe oublié</a>
     
-    <a href="creationUser">Création d'un utilisateur</a>
 </div>
 </body>
 </html>

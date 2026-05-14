@@ -33,6 +33,8 @@ if(!$annonce) {
     <meta charset="UTF-8">
 </head>
 <body class="bg-light">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
 
 <div class="container py-5">
     <a href="index.php" class="btn btn-outline-secondary mb-4">
@@ -78,11 +80,11 @@ if(!$annonce) {
                     </div>
 
                     <div class="d-grid gap-2 mt-4">
-                        <a href="listeDesMessages.php?destinataire=<?php echo urlencode($annonce['mail']); ?>" class="btn btn-primary btn-lg">
+                        <a href="listeDesMessages?destinataire=<?php echo urlencode($annonce['mail']); ?>" class="btn btn-primary btn-lg">
                             <i class="fas fa-paper-plane"></i> Envoyer un message au vendeur
                         </a>
                         
-                        <a href="favoris.php?ida=<?php echo $annonce['ida']; ?>" class="btn btn-outline-danger">
+                        <a href="favoris?ida=<?php echo $annonce['ida']; ?>" class="btn btn-outline-danger">
                             <i class="fas fa-heart"></i> Ajouter aux favoris
                         </a>
                     </div>

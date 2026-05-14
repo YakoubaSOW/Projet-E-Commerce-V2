@@ -44,7 +44,7 @@ if(isset($_POST["bout"])){
         'photo' => $nom_photo
     ]);
     
-    header("Location: message.php?destinataire=" . urlencode($dest));
+    header("Location: message?destinataire=" . urlencode($dest));
     exit();
 }
 ?>
@@ -63,6 +63,8 @@ if(isset($_POST["bout"])){
     </style>
 </head>
 <body class="bg-light">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
 
 <div class="container py-4">
     <div class="row justify-content-center">

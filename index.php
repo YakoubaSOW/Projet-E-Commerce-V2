@@ -7,7 +7,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'logout') {
 }
 
 $idu = $_SESSION["idu"];
-include("connect.php");
+include("Includes/connect.php");
 
 if(!isset($_SESSION["idu"])){
     header("location:connexion.php");
@@ -24,10 +24,11 @@ if(!isset($_SESSION["idu"])){
 <body class="bg-light">
 <?php include("Includes/navbar.php"); ?>
 <?php include("Includes/sidebar.php"); ?>
-
+<div style="margin-left: 250px; padding: 20px;">
+    </div>
 
 <div class="text-center">
-    <h1>Bienvenue sur Leboncoin V2 <?php echo $_SESSION["prenom"]?> <?php echo $_SESSION["nom"]?></h1>
+    <h1>Bienvenue sur Leboncoin V2</h1>
 </div>
 
 <div id="kt_app_content" class="app-content flex-column-fluid">
@@ -36,11 +37,11 @@ if(!isset($_SESSION["idu"])){
 
         <div id="kt_app_content_container">
             <form action="" method="post">
-                Recherche :
+                <label class="form-label fw-semibold">Recherche :</label>
                 <input class="form-control w-5" type="text" name="produit" placeholder="Nom du produit :">
-                Catégorie :
+                <label class="form-label fw-semibold">Catégorie :</label>
                 <select class="form-select form-select-sm w-5" aria-label=".form-select-sm example" name="mail">
-                    <option value="ctg">  Toute les catégorie  </option>
+                    <option value="ctg">  Toutes les catégories  </option>
                     <?php
                     $sql = "SELECT DISTINCT categorie FROM annonce ORDER BY date DESC";
                     $stmt = $pdo->prepare($sql);
@@ -57,23 +58,38 @@ if(!isset($_SESSION["idu"])){
         <div class="container mt-4">
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
+                //Pagination
+				$parPage = 6;
+				$pageCourante = (isset($_GET['p']) && is_numeric($_GET['p'])) ? (int)$_GET['p'] : 1;
+				$offset = ($pageCourante - 1) * $parPage;
+
                 $sql = "SELECT * FROM annonce ORDER BY date DESC";
+                $stmt = $pdo->prepare($sql);
+				$stmt->execute();
+
+                $sql = "SELECT COUNT(*) FROM annonce ORDER BY date DESC";
 
                 if(isset($_POST["bouton"])){
                     $produit = $_POST["produit"];
                     $categorie = $_POST["mail"];
                     if($categorie != "ctg"){
-                        $sql = "SELECT * FROM annonce WHERE produit LIKE :produit AND categorie = :categorie ORDER BY date DESC";
+                        $sql = "SELECT COUNT(*) FROM annonce WHERE produit LIKE :produit AND categorie = :categorie ORDER BY date DESC";
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute(['produit' => "%$produit%", 'categorie' => $categorie]);
+                        $totalLignes = $stmt->fetchColumn();
+                        $nbPagesTotale = ceil($totalLignes / $parPage);
                     } else {
-                        $sql = "SELECT * FROM annonce WHERE produit LIKE :produit ORDER BY date DESC";
+                        $sql = "SELECT COUNT(*) FROM annonce WHERE produit LIKE :produit ORDER BY date DESC";
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute(['produit' => "%$produit%"]);
+                        $totalLignes = $stmt->fetchColumn();
+                        $nbPagesTotale = ceil($totalLignes / $parPage);
                     }
                 } else {
                     $stmt = $pdo->prepare($sql);
                     $stmt->execute();
+                    $totalLignes = $stmt->fetchColumn();
+					$nbPagesTotale = ceil($totalLignes / $parPage);
                 }
 
                 while($ligne = $stmt->fetch(PDO::FETCH_ASSOC)){
@@ -106,6 +122,32 @@ if(!isset($_SESSION["idu"])){
                 <?php
                 }
                 ?>
+            </div>
+            <div class="d-flex justify-content-center mt-4">
+                <ul class="pagination shadow-sm">
+                    <?php
+                    $paramsUrl = $_GET;
+                    unset($paramsUrl['p']);
+                    $queryString = http_build_query($paramsUrl);
+                    ?>
+
+                    <li class="page-item <?= ($pageCourante <= 1) ? 'disabled' : '' ?>">
+                        <a class="page-link" href="?<?= $queryString ?>&p=<?= $pageCourante - 1 ?>">Précédent</a>
+                    </li>
+
+                    <?php for ($i = 1; $i <= $nbPagesTotale; $i++): ?>
+                        <?php if ($i == 1 || $i == $nbPagesTotale || ($i >= $pageCourante - 2 && $i <= $pageCourante + 2)): ?>
+                            <li class="page-item <?= ($pageCourante == $i) ? 'active' : '' ?>">
+                                <a class="page-link" href="?<?= $queryString ?>&p=<?= $i ?>"><?= $i ?></a>
+                            </li>
+                        <?php elseif ($i == $pageCourante - 3 || $i == $pageCourante + 3): ?>
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                        <?php endif; ?>
+                    <?php endfor; ?>
+                    <li class="page-item <?= ($pageCourante >= $nbPagesTotale) ? 'disabled' : '' ?>">
+                        <a class="page-link" href="?<?= $queryString ?>&p=<?= $pageCourante + 1 ?>">Suivant</a>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>

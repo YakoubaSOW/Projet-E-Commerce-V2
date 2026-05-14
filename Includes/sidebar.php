@@ -1,122 +1,54 @@
-
-<!--TODO fix le fait que quand on réduit la sidebar, le bouton pour redévelopper la sidebar bouge quand on tente d'y accéder (car ça développe le temps du survol la sidebar)-->
-<div id="kt_app_sidebar" class="app-sidebar flex-column" data-kt-drawer="true" data-kt-drawer-name="app-sidebar" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="225px" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
-<?php include "Includes/Sidebar/logo.php"; ?>
-			<!--begin::sidebar menu-->
-			<div class="app-sidebar-menu overflow-hidden flex-column-fluid">
-				<!--begin::Menu wrapper-->
-				<div id="kt_app_sidebar_menu_wrapper" class="app-sidebar-wrapper">
-					<!--begin::Scroll wrapper-->
-					<div id="kt_app_sidebar_menu_scroll" class="scroll-y my-5 mx-3" data-kt-scroll="true" data-kt-scroll-activate="true" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer" data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
-						<!--begin::Menu-->
-						<div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu" data-kt-menu="true" data-kt-menu-expand="false">
-						<div class="menu-item pt-5">
-								<div class="menu-content">
-									<span class="menu-heading fw-bold text-uppercase fs-7">VOTRE COMPTE</span>
-								</div>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="informationUser<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-info-circle-fill fs-2">
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Mes Informations</span>
-								</a>
-							</div>
-							<div class="menu-item pt-5">
-								<div class="menu-content">
-									<span class="menu-heading fw-bold text-uppercase fs-7">Accueil</span>
-								</div>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="index<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-pencil-square fs-2"></i>
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Accueil</span>
-								</a>
-							</div>
-							<div class="menu-item pt-5">
-								<div class="menu-content">
-									<span class="menu-heading fw-bold text-uppercase fs-7">ANNONCE</span>
-								</div>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="createAnnonce<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-border-width fs-2">
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Créer une Annone</span>
-								</a>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="mesAnnonces<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-table fs-2">
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Mes Annonces</span>
-								</a>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="listeFavoris<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-bar-chart-fill fs-2">
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Mes Annonces Favorites</span>
-								</a>
-							</div>
-							<div class="menu-item pt-5">
-								<div class="menu-content">
-									<span class="menu-heading fw-bold text-uppercase fs-7">Message</span>
-								</div>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="listeDesMessages<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-pencil-square fs-2"></i>
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Mes conversation</span>
-								</a>
-							</div>							
-							<div class="menu-item pt-5">
-								<div class="menu-content">
-									<span class="menu-heading fw-bold text-uppercase fs-7">Déconnexion</span>
-								</div>
-							</div>
-							<div class="menu-item">
-								<a class="menu-link" href="index?action=logout<?php echo $lien; ?>" >
-									<span class="menu-icon">
-										<i class="bi bi-pencil-square fs-2"></i>
-											<span class="path1"></span>
-											<span class="path2"></span>
-										</i>
-									</span>
-									<span class="menu-title">Déconnexion</span>
-								</a>
-							</div>											
-						</div>
-						<!--end::Menu-->
-					</div>
-					<!--end::Scroll wrapper-->
-				</div>
-				<!--end::Menu wrapper-->
-			</div>
-		</div>
+<?php $lien = ".php"; ?>
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 250px; height: 100vh; position: fixed;">
+    <a href="index<?php echo $lien; ?>" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <img src="Logo/logo.jpeg" alt="Logo" class="me-2" style="height: 40px;">
+        <span class="fs-4 fw-bold">Leboncoin V2</span>
+    </a>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a href="index<?php echo $lien; ?>" class="nav-link text-white active">
+                <i class="bi bi-house-door me-2"></i> Accueil
+            </a>
+        </li>
+				<li>
+            <a href="creationAnnonce<?php echo $lien; ?>" class="nav-link text-white">
+                <i class="bi bi- megaphone me-2"></i> Créer une Annonces
+            </a>
+        </li>
+        <li>
+            <a href="mesAnnonces<?php echo $lien; ?>" class="nav-link text-white">
+                <i class="bi bi- megaphone me-2"></i> Mes Annonces
+            </a>
+        </li>
+        <li>
+            <a href="favoris<?php echo $lien; ?>" class="nav-link text-white">
+                <i class="bi bi-heart me-2"></i> Mes Favoris
+            </a>
+        </li>
+        <li>
+            <a href="listeDesMessages<?php echo $lien; ?>" class="nav-link text-white">
+                <i class="bi bi-chat-dots me-2"></i> Mes Messages
+            </a>
+        </li>
+				<li>
+            <a href="index.php?action=logout" class="nav-link text-white">
+                <i class="bi bi-chat-dots me-2"></i> Déconnexion
+            </a>
+        </li>
+    </ul>
+		<!--
+    <hr>
+    <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="Avatar/<?php echo $_SESSION['avatar']; ?>" alt="" width="32" height="32" class="rounded-circle me-2">
+            <strong><?php echo $_SESSION['prenom']; ?></strong>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+            <li><a class="dropdown-item" href="profil<?php echo $lien; ?>">Mon profil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.php?action=logout">Déconnexion</a></li>
+        </ul>
+    </div>
+-->
+</div>

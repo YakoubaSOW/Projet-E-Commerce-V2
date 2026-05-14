@@ -1,5 +1,5 @@
 <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
-	<a href="index.php">
+	<a href="index">
 		<img alt="Logo" src="logo.jpeg" class="h-25px app-sidebar-logo-default" />
 		<img alt="Logo" src="logo.jpeg" class="h-20px app-sidebar-logo-minimize" />
 	</a>

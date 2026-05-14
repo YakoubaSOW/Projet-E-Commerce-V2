@@ -16,14 +16,15 @@ $mon_mail = $_SESSION["mail"];
 <head>
     <?php include("Includes/head.php"); ?>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body class="bg-light">
+<?php include("Includes/navbar.php"); ?>
+<?php include("Includes/sidebar.php"); ?>
 
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1><i class="fas fa-comments text-primary"></i> Mes Messages</h1>
-        <a href="message.php" class="btn btn-success">
+        <a href="message" class="btn btn-success">
             <i class="fas fa-plus"></i> Nouvelle discussion
         </a>
     </div>
@@ -62,7 +63,7 @@ $mon_mail = $_SESSION["mail"];
                                 <?php echo htmlspecialchars($ligne['message']); ?>
                             </p>
                             <div class="mt-2">
-                                <a href="message.php?destinataire=<?php echo urlencode($interlocuteur); ?>" class="btn btn-sm btn-outline-primary">
+                                <a href="message?destinataire=<?php echo urlencode($interlocuteur); ?>" class="btn btn-sm btn-outline-primary">
                                     Répondre
                                 </a>
                                 <a href="supM.php?idm=<?php echo $ligne['idm']; ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce message ?')">
@@ -76,7 +77,7 @@ $mon_mail = $_SESSION["mail"];
                     echo "<div class='p-5 text-center text-muted'>
                             <i class='fas fa-envelope-open fa-3x mb-3'></i>
                             <p>Vous n'avez pas encore de messages.</p>
-                          </div>";
+                        </div>";
                 }
                 ?>
             </div>
